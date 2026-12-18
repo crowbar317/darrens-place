@@ -118,6 +118,6 @@ function records(){return [...posts.filter(o=>o.kind==='Spotify').map((o,i)=>[o.
 function jukebox(){let deck=$('deck');deck.hidden=false;deck.classList.remove('min');$('shelf').innerHTML=records().map(([n,path,no,j],i)=>'<div style="display:flex;gap:8px"><button class=slot onclick="play('+i+')"><b>'+no+'</b>'+esc(n)+'<em>'+path.split('/')[0]+' ▶</em></button>'+(owner&&j!=null?'<button onclick="edit('+j+',true)">Edit</button>':'')+'</div>').join('')}
 function mini(){$('deck').classList.toggle('min')}
 function stopMusic(){$('deck').classList.remove('welcome');$('hint').textContent='Select a record or choose a podcast from the bar.';$('deck').hidden=true;$('player').innerHTML='';$('track').textContent='♫ Jukebox';$('sign').textContent='Pick a record at Darren’s Place';$('fallback').innerHTML='';active=''}
-$('kind').innerHTML=cats.map(s=>'<option>'+s+'</option>').join('');
-$('kind').onchange=()=>{let sp=$('kind').value==='Spotify';$('words').hidden=sp;$('headline').required=$('url').required=sp;$('url').placeholder=sp?'https://open.spotify.com/playlist/…':'https://…'};
+if($('kind')){$('kind').innerHTML=cats.map(s=>'<option>'+s+'</option>').join('');
+$('kind').onchange=()=>{let sp=$('kind').value==='Spotify';$('words').hidden=sp;$('headline').required=$('url').required=sp;$('url').placeholder=sp?'https://open.spotify.com/playlist/…':'https://…'};}
 $('reader').onclose=()=>{$('readbody').innerHTML=''};window.onhashchange=render;render();startWelcomeMusic();if(typeof window.fetch==='function'){updateWriting();startCatalog()}</script></body></html>
